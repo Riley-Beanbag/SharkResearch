@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Basking Shark | Shark Research</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="shark-logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>BASKING SHARK</h1>
+        <p>Negaprion brevirostris</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="species.html">Shark Species</a>
+        <a href="habitats.html">Habitats</a>
+        <a href="research.html">Research</a>
+    </nav>
+
+    <main>
+
+        <h2>Species Profile</h2>
+
+        <section>
+            <h3>Scientific Classification</h3>
+            <p>Scientific name: Cetorhinus maximus</p>
+            <p>Family: Cetorhinidae</p>
+            <p>Common name: Basking Shark</p>
+        </section>
+
+        <section>
+            <h3>Physical Characteristics</h3>
+            <p>The basking shark has a huge body, pointed snout, large mouth, five pairs of long gill slits and a crescent-shaped tail. It is usually greyish-brown and can grow up to around 12 metres long.</p>
+            <p>Their mouths are about 3 meters wide.</p>
+        </section>
+
+        <section>
+            <h3>Habitat and Distribution</h3>
+            <p>Basking sharks live in temperate oceans around the world, usually in coastal and offshore waters. They are found in the Atlantic, Pacific and Indian Oceans, including around New Zealand. They often swim near the surface but can dive into deeper waters to find food.</p>
+            <p>Basking sharks live in temperate oceans around the world, usually in coastal and offshore waters.</p>
+        </section>
+
+        <section>
+            <h3>Diet</h3>
+            <p>Basking sharks are filter feeders that mainly eat plankton, especially tiny crustaceans called copepods. They swim with their enormous mouths open, filtering plankton and other small organisms from the water through their gill rakers.</p>
+        </section>
+
+        <section>
+            <h3>Conservation</h3>
+            <p>Basking sharks are endangered in many parts of the world due to overfishing, accidental capture and hunting for their fins and oil. They are protected in several countries, and conservation efforts include fishing restrictions, marine protected areas and population monitoring.</p>
+        </section>
+
+        <section>
+            <h3>Interesting Fact</h3>
+            <p>Basking sharks are the second-largest fish in the world, growing up to around 12 metres long! Despite their enormous size, they are gentle filter feeders and do not hunt large animals.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Shark Research Database | Basking shark Profile</p>
+    </footer>
+
+</body>
+</html>
