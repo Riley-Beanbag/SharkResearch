@@ -1,1 +1,430 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shark Families | Shark Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .families-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .families-intro {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .families-intro h1 {
+            font-size: 38px;
+            color: #176b69;
+        }
+
+        .families-intro p {
+            font-size: 17px;
+        }
+
+        .search-box {
+            width: 90%;
+            max-width: 450px;
+            padding: 13px;
+            margin: 20px auto;
+            display: block;
+            border: 2px solid #76aaa5;
+            border-radius: 20px;
+            font-size: 16px;
+        }
+
+        .order-section {
+            margin: 35px 0;
+        }
+
+        .order-section h2 {
+            color: #176b69;
+            border-bottom: 2px solid #76aaa5;
+            padding-bottom: 10px;
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .family-card {
+            background: #e5f3ef;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #b8d8ce;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .family-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #00000020;
+        }
+
+        .family-card h3 {
+            color: #176b69;
+            margin-top: 0;
+        }
+
+        .scientific {
+            font-style: italic;
+            color: #557c78;
+        }
+
+        .family-card p {
+            line-height: 1.6;
+        }
+
+        .no-results {
+            text-align: center;
+            display: none;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .families-intro h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SHARK RESEARCH</h1>
+        <p>Explore the science behind sharks</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="species.html">Species</a>
+        <a href="habitats.html">Habitats</a>
+        <a href="research.html">Research</a>
+        <a href="families.html">Shark Families</a>
+    </nav>
+
+    <main class="families-container">
+
+        <section class="families-intro">
+
+            <h1>Shark Families</h1>
+
+            <p>
+                Discover the different families of sharks
+                and learn how scientists classify them.
+                From tiny catsharks to enormous whale sharks,
+                explore the diversity of the shark world.
+            </p>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search-box"
+                placeholder="Search shark families..."
+                onkeyup="searchFamilies()"
+            >
+
+        </section>
+
+        <div id="familyList"></div>
+
+        <p class="no-results" id="noResults">
+            No shark families found. Try another search!
+        </p>
+
+    </main>
+
+    <footer>
+        <p>SHARK RESEARCH | Exploring the underwater world</p>
+    </footer>
+
+
+    <script>
+
+    const sharkOrders = [
+
+        {
+            order: "Ground Sharks",
+            scientific: "Carcharhiniformes",
+            families: [
+
+                ["Catsharks", "Scyliorhinidae",
+                 "Small sharks often found resting on the seafloor. Example: Puffadder shyshark."],
+
+                ["Deepwater catsharks", "Pentanchidae",
+                 "A group of catsharks that mostly live in deeper ocean waters."],
+
+                ["Coral catsharks", "Atelomycteridae",
+                 "Small sharks commonly associated with tropical coral reef habitats."],
+
+                ["Requiem sharks", "Carcharhinidae",
+                 "Includes many familiar sharks such as bull sharks, tiger sharks and blue sharks."],
+
+                ["Hammerhead sharks", "Sphyrnidae",
+                 "Recognised by their unusual hammer-shaped heads."],
+
+                ["Houndsharks", "Triakidae",
+                 "A diverse family of sharks often found in coastal and offshore waters."],
+
+                ["Weasel sharks", "Hemigaleidae",
+                 "Small to medium-sized sharks found mainly in tropical waters."],
+
+                ["False catsharks", "Pseudotriakidae",
+                 "Unusual deepwater sharks with large eyes and soft bodies."],
+
+                ["Barbelled houndsharks", "Leptochariidae",
+                 "A small family containing the barbelled houndshark."]
+
+            ]
+        },
+
+        {
+            order: "Mackerel Sharks",
+            scientific: "Lamniformes",
+            families: [
+
+                ["Mackerel sharks", "Lamnidae",
+                 "Includes great white sharks, shortfin makos and longfin makos."],
+
+                ["Thresher sharks", "Alopiidae",
+                 "Known for their extremely long upper tail fins."],
+
+                ["Basking sharks", "Cetorhinidae",
+                 "Contains the basking shark, a huge filter-feeding species."],
+
+                ["Sand tiger sharks", "Odontaspididae",
+                 "Large sharks with pointed teeth and a distinctive appearance."],
+
+                ["Goblin sharks", "Mitsukurinidae",
+                 "Deepwater sharks with long snouts and extendable jaws."],
+
+                ["Megamouth sharks", "Megachasmidae",
+                 "Rare filter-feeding sharks with enormous mouths."],
+
+                ["Crocodile sharks", "Pseudocarchariidae",
+                 "Small, open-ocean sharks with large eyes and pointed teeth."]
+
+            ]
+        },
+
+        {
+            order: "Carpet Sharks",
+            scientific: "Orectolobiformes",
+            families: [
+
+                ["Whale sharks", "Rhincodontidae",
+                 "Contains the whale shark, the largest fish in the world."],
+
+                ["Nurse sharks", "Ginglymostomatidae",
+                 "Bottom-dwelling sharks that often rest on the seafloor."],
+
+                ["Wobbegongs", "Orectolobidae",
+                 "Camouflaged sharks that hide on the ocean floor."],
+
+                ["Bamboo sharks", "Hemiscylliidae",
+                 "Small sharks that can move along the seafloor using their fins."],
+
+                ["Blind sharks", "Brachaeluridae",
+                 "Small coastal sharks found around Australia."],
+
+                ["Zebra sharks", "Stegostomatidae",
+                 "Known for their spotted adult pattern and long tails."],
+
+                ["Collared carpet sharks", "Parascylliidae",
+                 "Small bottom-dwelling sharks found in the western Pacific."]
+
+            ]
+        },
+
+        {
+            order: "Bullhead Sharks",
+            scientific: "Heterodontiformes",
+            families: [
+
+                ["Bullhead sharks", "Heterodontidae",
+                 "Small sharks with blunt heads and spines in front of their dorsal fins. Example: Port Jackson shark."]
+
+            ]
+        },
+
+        {
+            order: "Frilled and Cow Sharks",
+            scientific: "Hexanchiformes",
+            families: [
+
+                ["Cow sharks", "Hexanchidae",
+                 "Ancient-looking sharks with six or seven pairs of gill slits."],
+
+                ["Frilled sharks", "Chlamydoselachidae",
+                 "Deepwater sharks with eel-like bodies and frilled gills."]
+
+            ]
+        },
+
+        {
+            order: "Dogfish Sharks",
+            scientific: "Squaliformes",
+            families: [
+
+                ["Dogfish sharks", "Squalidae",
+                 "Includes spiny dogfish, which often live in deeper waters."],
+
+                ["Gulper sharks", "Centrophoridae",
+                 "Deepwater sharks with large eyes and slender bodies."],
+
+                ["Kitefin sharks", "Dalatiidae",
+                 "Includes several deepwater sharks, some of which produce light."],
+
+                ["Lanternsharks", "Etmopteridae",
+                 "Small deepwater sharks with glowing organs called photophores."],
+
+                ["Sleeper sharks", "Somniosidae",
+                 "Slow-moving deepwater sharks, including the Greenland shark."],
+
+                ["Roughsharks", "Oxynotidae",
+                 "Small deepwater sharks with rough skin and unusual body shapes."]
+
+            ]
+        },
+
+        {
+            order: "Sawsharks",
+            scientific: "Pristiophoriformes",
+            families: [
+
+                ["Sawsharks", "Pristiophoridae",
+                 "Sharks with long, saw-like snouts and small barbels."]
+
+            ]
+        },
+
+        {
+            order: "Angel Sharks",
+            scientific: "Squatiniformes",
+            families: [
+
+                ["Angel sharks", "Squatinidae",
+                 "Flat-bodied sharks that resemble rays and hide in sandy seabeds."]
+
+            ]
+        },
+
+        {
+            order: "Bramble Sharks",
+            scientific: "Echinorhiniformes",
+            families: [
+
+                ["Bramble sharks", "Echinorhinidae",
+                 "Unusual deepwater sharks covered in large, rough, thorn-like skin denticles."]
+
+            ]
+        }
+
+    ];
+
+
+    const familyList = document.getElementById("familyList");
+
+
+    function displayFamilies() {
+
+        familyList.innerHTML = "";
+
+        sharkOrders.forEach(group => {
+
+            let section = document.createElement("section");
+            section.className = "order-section";
+
+            section.innerHTML = `
+                <h2>${group.order}</h2>
+                <p><i>${group.scientific}</i></p>
+                <div class="family-grid"></div>
+            `;
+
+            let grid = section.querySelector(".family-grid");
+
+            group.families.forEach(family => {
+
+                let card = document.createElement("div");
+                card.className = "family-card";
+
+                card.dataset.search =
+                    (family[0] + " " + family[1] + " " +
+                    family[2] + " " + group.order).toLowerCase();
+
+                card.innerHTML = `
+                    <h3>${family[0]}</h3>
+                    <p class="scientific">${family[1]}</p>
+                    <p>${family[2]}</p>
+                `;
+
+                grid.appendChild(card);
+
+            });
+
+            familyList.appendChild(section);
+
+        });
+
+    }
+
+
+    function searchFamilies() {
+
+        let input = document
+            .getElementById("searchInput")
+            .value.toLowerCase();
+
+        let cards = document.querySelectorAll(".family-card");
+        let sections = document.querySelectorAll(".order-section");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            let match = card.dataset.search.includes(input);
+
+            card.style.display = match ? "block" : "none";
+
+            if (match) {
+                visibleCount++;
+            }
+
+        });
+
+        sections.forEach(section => {
+
+            let visibleCards = section.querySelectorAll(
+                '.family-card:not([style*="display: none"])'
+            );
+
+            section.style.display =
+                visibleCards.length > 0 ? "block" : "none";
+
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+
+    displayFamilies();
+
+    </script>
+
+</body>
+</html>
+
