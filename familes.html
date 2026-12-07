@@ -1,13 +1,229 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Shark Families | Shark Research</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="shark-logo.png">
+
+    <style>
+
+/* ===== FAMILIES PAGE ===== */
+
+.families-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.families-page > h2 {
+    text-align: center;
+    font-size: 34px;
+    letter-spacing: 4px;
+    color: #007f83;
+    margin-bottom: 15px;
+}
+
+.families-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 35px;
+    line-height: 1.8;
+}
+
+/* ===== SEARCH BAR ===== */
+
+.search-container {
+    max-width: 600px;
+    margin: 30px auto 45px;
+}
+
+#familySearch {
+    width: 100%;
+    padding: 16px 22px;
+    border: 2px solid #9bd9d5;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+    background: #f4ffff;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+#familySearch:focus {
+    border-color: #00aaa5;
+    box-shadow: 0 0 15px rgba(0, 190, 180, 0.3);
+}
+
+/* ===== ORDER HEADINGS ===== */
+
+.family-group {
+    margin-bottom: 55px;
+    animation: fadeIn 0.7s ease;
+}
+
+.family-group > h2 {
+    color: #ffffff;
+    background: linear-gradient(120deg, #073c52, #008b91);
+    padding: 17px 22px;
+    border-radius: 12px;
+    letter-spacing: 1.5px;
+    font-size: 21px;
+    box-shadow: 0 5px 15px rgba(0, 100, 120, 0.2);
+    border-left: 5px solid #5ce1d5;
+}
+
+/* ===== FAMILY CARD GRID ===== */
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+/* ===== INDIVIDUAL FAMILY CARDS ===== */
+
+.family-card {
+    --glow: 0, 190, 180;
+
+    background: linear-gradient(145deg, #ffffff, #f0fbfa);
+    padding: 23px;
+    border-radius: 16px;
+    border: 1px solid #d5eeee;
+    border-top: 4px solid #49c9bf;
+
+    box-shadow: 0 4px 12px rgba(0, 70, 90, 0.08);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.family-card:nth-child(4n+2) {
+    --glow: 100, 150, 255;
+    border-top-color: #729cff;
+}
+
+.family-card:nth-child(4n+3) {
+    --glow: 150, 110, 230;
+    border-top-color: #a58ae9;
+}
+
+.family-card:nth-child(4n+4) {
+    --glow: 0, 190, 130;
+    border-top-color: #48c99b;
+}
+
+.family-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 12px 28px rgba(var(--glow), 0.25),
+        0 0 18px rgba(var(--glow), 0.12);
+    border-color: rgba(var(--glow), 0.55);
+}
+
+.family-card h3 {
+    color: #087e83;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+.family-card p {
+    color: #405d65;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 9px 0;
+}
+
+.family-card strong {
+    color: #087e83;
+}
+
+/* ===== FAMILY LABEL ===== */
+
+.family-label {
+    display: inline-block;
+    background: #dff7f3;
+    color: #087e83;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+/* ===== SEARCH RESULTS ===== */
+
+#noResults {
+    text-align: center;
+    color: #087e83;
+    font-size: 18px;
+    padding: 35px;
+}
+
+#familyCount {
+    text-align: center;
+    color: #568087;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 600px) {
+    .families-page > h2 {
+        font-size: 27px;
+    }
+
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .family-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    .family-card,
+    .family-group {
+        animation: none;
+        transition: none;
+    }
+}
+
+    </style>
 </head>
 
 <body>
@@ -29,184 +245,253 @@
 
     <h2>SHARK FAMILIES</h2>
 
-    <p>
+    <p class="families-intro">
         Sharks belong to different scientific families.
-        Each family contains sharks with shared characteristics,
-        appearances and adaptations.
+        Explore their classifications, common names and
+        unique characteristics. Discover how these
+        remarkable animals are related.
     </p>
 
-    <input
-        type="text"
-        id="familySearch"
-        placeholder="Search for a shark family..."
-        onkeyup="searchFamilies()"
-    >
+    <div class="search-container">
+        <input
+            type="text"
+            id="familySearch"
+            placeholder="🔍 Search shark families..."
+            oninput="searchFamilies()"
+        >
+        <p id="familyCount">Explore the shark family database</p>
+    </div>
 
     <div id="familyList">
 
+        <!-- CARCHARHINIFORMES -->
+
         <section class="family-group">
-            <h2>Order: Carcharhiniformes</h2>
 
-            <div class="family-card">
-                <h3>Carcharhinidae</h3>
-                <p><strong>Common name:</strong> Requiem sharks</p>
-                <p>Includes tiger sharks, bull sharks, reef sharks and many familiar coastal sharks.</p>
-            </div>
+            <h2>ORDER: CARCHARHINIFORMES</h2>
 
-            <div class="family-card">
-                <h3>Scyliorhinidae</h3>
-                <p><strong>Common name:</strong> Catsharks</p>
-                <p>Small to medium-sized sharks, often found resting near the seafloor.</p>
-            </div>
+            <div class="family-grid">
 
-            <div class="family-card">
-                <h3>Sphyrnidae</h3>
-                <p><strong>Common name:</strong> Hammerhead sharks</p>
-                <p>Recognised by their unusual hammer-shaped heads.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Carcharhinidae</h3>
+                    <p><strong>Common name:</strong> Requiem sharks</p>
+                    <p>Includes tiger sharks, bull sharks, reef sharks and many familiar coastal sharks.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Triakidae</h3>
-                <p><strong>Common name:</strong> Houndsharks</p>
-                <p>A diverse family of sharks commonly found in coastal and continental shelf waters.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Scyliorhinidae</h3>
+                    <p><strong>Common name:</strong> Catsharks</p>
+                    <p>Small to medium-sized sharks, often found resting near the seafloor.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Hemigaleidae</h3>
-                <p><strong>Common name:</strong> Weasel sharks</p>
-                <p>Mostly tropical sharks that live in coastal and offshore waters.</p>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Sphyrnidae</h3>
+                    <p><strong>Common name:</strong> Hammerhead sharks</p>
+                    <p>Recognised by their unusual hammer-shaped heads.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Triakidae</h3>
+                    <p><strong>Common name:</strong> Houndsharks</p>
+                    <p>A diverse family commonly found in coastal and continental shelf waters.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Hemigaleidae</h3>
+                    <p><strong>Common name:</strong> Weasel sharks</p>
+                    <p>Mostly tropical sharks that live in coastal and offshore waters.</p>
+                </div>
+
             </div>
         </section>
 
+        <!-- LAMNIFORMES -->
+
         <section class="family-group">
-            <h2>Order: Lamniformes</h2>
 
-            <div class="family-card">
-                <h3>Lamnidae</h3>
-                <p><strong>Common name:</strong> Mackerel sharks</p>
-                <p>Includes great white sharks, mako sharks and porbeagle sharks.</p>
-            </div>
+            <h2>ORDER: LAMNIFORMES</h2>
 
-            <div class="family-card">
-                <h3>Alopiidae</h3>
-                <p><strong>Common name:</strong> Thresher sharks</p>
-                <p>Known for their extremely long upper tail fins, used to help catch prey.</p>
-            </div>
+            <div class="family-grid">
 
-            <div class="family-card">
-                <h3>Megachasmidae</h3>
-                <p><strong>Common name:</strong> Megamouth sharks</p>
-                <p>Rare deep-water sharks that feed mainly on plankton.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Lamnidae</h3>
+                    <p><strong>Common name:</strong> Mackerel sharks</p>
+                    <p>Includes great white sharks, mako sharks and porbeagle sharks.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Rhincodontidae</h3>
-                <p><strong>Common name:</strong> Whale sharks</p>
-                <p>Contains the whale shark, the largest living fish species.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Alopiidae</h3>
+                    <p><strong>Common name:</strong> Thresher sharks</p>
+                    <p>Known for their extremely long upper tail fins, which help them catch prey.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Mitsukurinidae</h3>
-                <p><strong>Common name:</strong> Goblin sharks</p>
-                <p>Deep-sea sharks recognised by their long snouts and unusual jaws.</p>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Megachasmidae</h3>
+                    <p><strong>Common name:</strong> Megamouth sharks</p>
+                    <p>Rare deep-water sharks that feed mainly on plankton.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Mitsukurinidae</h3>
+                    <p><strong>Common name:</strong> Goblin sharks</p>
+                    <p>Deep-sea sharks recognised by their long snouts and unusual jaws.</p>
+                </div>
+
             </div>
         </section>
 
+        <!-- SQUALIFORMES -->
+
         <section class="family-group">
-            <h2>Order: Squaliformes</h2>
 
-            <div class="family-card">
-                <h3>Squalidae</h3>
-                <p><strong>Common name:</strong> Dogfish sharks</p>
-                <p>Includes spiny dogfish and other sharks that often live in deeper waters.</p>
-            </div>
+            <h2>ORDER: SQUALIFORMES</h2>
 
-            <div class="family-card">
-                <h3>Etmopteridae</h3>
-                <p><strong>Common name:</strong> Lantern sharks</p>
-                <p>Small deep-sea sharks, many of which can produce light through bioluminescence.</p>
-            </div>
+            <div class="family-grid">
 
-            <div class="family-card">
-                <h3>Somniosidae</h3>
-                <p><strong>Common name:</strong> Sleeper sharks</p>
-                <p>Slow-moving sharks that are often found in cold or deep waters.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Squalidae</h3>
+                    <p><strong>Common name:</strong> Dogfish sharks</p>
+                    <p>Includes spiny dogfish and other sharks that often live in deeper waters.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Centrophoridae</h3>
-                <p><strong>Common name:</strong> Gulper sharks</p>
-                <p>Deep-water sharks commonly found along continental slopes.</p>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Etmopteridae</h3>
+                    <p><strong>Common name:</strong> Lantern sharks</p>
+                    <p>Small deep-sea sharks, many of which produce light through bioluminescence.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Somniosidae</h3>
+                    <p><strong>Common name:</strong> Sleeper sharks</p>
+                    <p>Slow-moving sharks often found in cold or deep waters.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Centrophoridae</h3>
+                    <p><strong>Common name:</strong> Gulper sharks</p>
+                    <p>Deep-water sharks commonly found along continental slopes.</p>
+                </div>
+
             </div>
         </section>
 
-        <section class="family-group">
-            <h2>Order: Squatiniformes</h2>
+        <!-- SQUATINIFORMES -->
 
-            <div class="family-card">
-                <h3>Squatinidae</h3>
-                <p><strong>Common name:</strong> Angel sharks</p>
-                <p>Flat-bodied sharks that bury themselves in sand and ambush passing prey.</p>
+        <section class="family-group">
+
+            <h2>ORDER: SQUATINIFORMES</h2>
+
+            <div class="family-grid">
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Squatinidae</h3>
+                    <p><strong>Common name:</strong> Angel sharks</p>
+                    <p>Flat-bodied sharks that bury themselves in sand and ambush passing prey.</p>
+                </div>
+
             </div>
         </section>
 
-        <section class="family-group">
-            <h2>Order: Heterodontiformes</h2>
+        <!-- HETERODONTIFORMES -->
 
-            <div class="family-card">
-                <h3>Heterodontidae</h3>
-                <p><strong>Common name:</strong> Bullhead sharks</p>
-                <p>Small bottom-dwelling sharks with distinctive ridges above their eyes.</p>
+        <section class="family-group">
+
+            <h2>ORDER: HETERODONTIFORMES</h2>
+
+            <div class="family-grid">
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Heterodontidae</h3>
+                    <p><strong>Common name:</strong> Bullhead sharks</p>
+                    <p>Small bottom-dwelling sharks with distinctive ridges above their eyes.</p>
+                </div>
+
             </div>
         </section>
 
+        <!-- ORECTOLOBIFORMES -->
+
         <section class="family-group">
-            <h2>Order: Orectolobiformes</h2>
 
-            <div class="family-card">
-                <h3>Orectolobidae</h3>
-                <p><strong>Common name:</strong> Wobbegong sharks</p>
-                <p>Camouflaged bottom-dwelling sharks with patterned skin.</p>
-            </div>
+            <h2>ORDER: ORECTOLOBIFORMES</h2>
 
-            <div class="family-card">
-                <h3>Ginglymostomatidae</h3>
-                <p><strong>Common name:</strong> Nurse sharks</p>
-                <p>Slow-moving sharks that often rest on the ocean floor.</p>
-            </div>
+            <div class="family-grid">
 
-            <div class="family-card">
-                <h3>Hemiscylliidae</h3>
-                <p><strong>Common name:</strong> Longtail carpet sharks</p>
-                <p>Small tropical sharks that can move along the seafloor using their fins.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Orectolobidae</h3>
+                    <p><strong>Common name:</strong> Wobbegong sharks</p>
+                    <p>Camouflaged bottom-dwelling sharks with patterned skin.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Stegostomatidae</h3>
-                <p><strong>Common name:</strong> Zebra sharks</p>
-                <p>Contains the zebra shark, known for its spotted adult pattern.</p>
-            </div>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Ginglymostomatidae</h3>
+                    <p><strong>Common name:</strong> Nurse sharks</p>
+                    <p>Slow-moving sharks that often rest on the ocean floor.</p>
+                </div>
 
-            <div class="family-card">
-                <h3>Rhincodontidae</h3>
-                <p><strong>Common name:</strong> Whale sharks</p>
-                <p>Filter-feeding giants that travel through warm tropical oceans.</p>
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Hemiscylliidae</h3>
+                    <p><strong>Common name:</strong> Longtail carpet sharks</p>
+                    <p>Small tropical sharks that can move along the seafloor using their fins.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Stegostomatidae</h3>
+                    <p><strong>Common name:</strong> Zebra sharks</p>
+                    <p>Contains the zebra shark, known for its spotted adult pattern.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Rhincodontidae</h3>
+                    <p><strong>Common name:</strong> Whale sharks</p>
+                    <p>Contains the whale shark, the largest living fish species.</p>
+                </div>
+
             </div>
         </section>
 
+        <!-- HEXANCHIFORMES -->
+
         <section class="family-group">
-            <h2>Order: Hexanchiformes</h2>
 
-            <div class="family-card">
-                <h3>Hexanchidae</h3>
-                <p><strong>Common name:</strong> Cow sharks</p>
-                <p>Primitive-looking sharks with six or seven pairs of gill openings.</p>
-            </div>
+            <h2>ORDER: HEXANCHIFORMES</h2>
 
-            <div class="family-card">
-                <h3>Chlamydoselachidae</h3>
-                <p><strong>Common name:</strong> Frilled sharks</p>
-                <p>Deep-sea sharks with a distinctive eel-like body and frilled gills.</p>
+            <div class="family-grid">
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Hexanchidae</h3>
+                    <p><strong>Common name:</strong> Cow sharks</p>
+                    <p>Sharks with six or seven pairs of gill openings.</p>
+                </div>
+
+                <div class="family-card">
+                    <span class="family-label">SHARK FAMILY</span>
+                    <h3>Chlamydoselachidae</h3>
+                    <p><strong>Common name:</strong> Frilled sharks</p>
+                    <p>Deep-sea sharks with a distinctive eel-like body and frilled gills.</p>
+                </div>
+
             </div>
         </section>
 
@@ -223,35 +508,50 @@
 </footer>
 
 <script>
+
+/* ===== FAMILY SEARCH ===== */
+
 function searchFamilies() {
+
     let input = document.getElementById("familySearch");
-    let filter = input.value.toLowerCase();
+    let filter = input.value.toLowerCase().trim();
+
     let cards = document.querySelectorAll(".family-card");
     let groups = document.querySelectorAll(".family-group");
+
     let found = 0;
 
     cards.forEach(function(card) {
-        let text = card.textContent.toLowerCase();
 
-        if (text.includes(filter)) {
-            card.style.display = "";
+        let text = card.textContent.toLowerCase();
+        let matches = text.includes(filter);
+
+        card.hidden = !matches;
+
+        if (matches) {
             found++;
-        } else {
-            card.style.display = "none";
         }
+
     });
 
     groups.forEach(function(group) {
+
         let visibleCards = group.querySelectorAll(
-            '.family-card:not([style*="display: none"])'
+            ".family-card:not([hidden])"
         );
 
-        group.style.display = visibleCards.length > 0 ? "" : "none";
+        group.hidden = visibleCards.length === 0;
+
     });
 
     document.getElementById("noResults").style.display =
         found === 0 ? "block" : "none";
+
+    document.getElementById("familyCount").textContent =
+        found + " shark families found";
+
 }
+
 </script>
 
 </body>
